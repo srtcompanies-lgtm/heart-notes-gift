@@ -1,7 +1,7 @@
 {
-    "versionCode":  7,
-    "versionName":  "0.7",
-    "file":  "BudgetNotes-v0.7.apk",
-    "sha256":  "d48d86dd0dbfbdab8e4c5cd78e762ef37410c38e7f2d5af9e5c31ad8b2b80bce",
-    "changes":  "Redesigned dashboard and bottom navigation; searchable transactions, easier date entry, spending and savings progress, grouped settings, chat composer and voice review, selective AI transaction approval, and adaptive home-screen widget with privacy controls."
+    "versionCode":  8,
+    "versionName":  "0.8",
+    "file":  "BudgetNotes-v0.8.apk",
+    "sha256":  "0e8a7d97816cf638537c9e9b883c487eabfffaf7ed6fc383eab43cc2d0e0dd5e",
+    "changes":  "Conversation Continuity Engine: editable personality and long-term budget memory, learn from imported chat, review profile suggestions, rolling summaries with original chat preserved, and memory controls."
 }
