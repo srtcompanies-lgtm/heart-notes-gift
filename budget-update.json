@@ -1,7 +1,7 @@
 {
-    "versionCode":  4,
-    "versionName":  "0.4",
-    "file":  "BudgetNotes-v0.4.apk",
-    "sha256":  "3d49e14a86f9739df66518d91f4fe80ce40dd45059d7c89556acf2f8b21d11f0",
-    "changes":  "Import ChatGPT conversations from Android Share, a pasted public share link, or pasted text. Preview and edit imported history, then review AI-proposed transactions. ZIP export import remains available."
+    "versionCode":  5,
+    "versionName":  "0.5",
+    "file":  "BudgetNotes-v0.5.apk",
+    "sha256":  "95952ac37119bbc71c6296f415cf9e9eb67fd682e95547dba4197107a7d27c4e",
+    "changes":  "Added a rendered-page reader fallback for shared conversations when direct parsing fails. Open the conversation in the in-app browser and tap Read messages to review imported text. Existing paste and ZIP imports remain available."
 }
