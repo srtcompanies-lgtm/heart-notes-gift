@@ -1,7 +1,7 @@
 {
-    "versionCode":  3,
-    "versionName":  "0.3",
-    "file":  "BudgetNotes-v0.3.apk",
-    "sha256":  "7799cdad64d8ffac8683cfa404c6aacc4f1ebf0994be74a234b11f0407845b58",
-    "changes":  "Fixed ChatGPT message-array request format; improved model selection and API error details; preserves failed voice/text entry for retry; added in-app update checks and verified APK installer."
+    "versionCode":  4,
+    "versionName":  "0.4",
+    "file":  "BudgetNotes-v0.4.apk",
+    "sha256":  "3d49e14a86f9739df66518d91f4fe80ce40dd45059d7c89556acf2f8b21d11f0",
+    "changes":  "Import ChatGPT conversations from Android Share, a pasted public share link, or pasted text. Preview and edit imported history, then review AI-proposed transactions. ZIP export import remains available."
 }
