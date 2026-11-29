@@ -1,0 +1,7 @@
+{
+    "versionCode":  114,
+    "versionName":  "1.0.0-alpha02",
+    "file":  "DroidDashboard-v1.0.0-alpha02.apk",
+    "sha256":  "9a55aebce14d85a44534ad9adbb4f1e4442cf71c6d4fb0d806909873be4ef201",
+    "changes":  "Automatic update checks, verified in-app APK installation, experimental ChatGPT account connection and spoken assistant. Existing offline commands preserved."
+}
