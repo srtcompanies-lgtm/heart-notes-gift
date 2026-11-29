@@ -1,7 +1,7 @@
 {
-    "versionCode":  115,
-    "versionName":  "1.0.0-alpha03",
-    "file":  "DroidDashboard-v1.0.0-alpha03.apk",
-    "sha256":  "fc35e0ec29018bd517ed10a61a70a7387df87fb7a98898a9ffd02ce54dbfdf63",
-    "changes":  "ChatGPT navigation handoff: interpret destination requests, find real places via Google Places, and start guidance after voice or touch confirmation. Nearby and open-now requests supported; existing updater retained."
+    "versionCode":  116,
+    "versionName":  "1.0.0-alpha04",
+    "file":  "DroidDashboard-v1.0.0-alpha04.apk",
+    "sha256":  "40817da16ad081f8bdd7b74acd31ce65805f86b73b443a7f778146074c9d6946",
+    "changes":  "Satellite imagery with road labels by default on Home and Maps. Single bottom-right ChatGPT voice button; tap to speak, hold while parked for text chat. Removed permanent top assistant controls. Existing navigation handoff and local commands retained."
 }
