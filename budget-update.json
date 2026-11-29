@@ -1,7 +1,7 @@
 {
-    "versionCode":  9,
-    "versionName":  "0.9",
-    "file":  "BudgetNotes-v0.9.apk",
-    "sha256":  "39fd2e8f8e098853dce7f8fff4ae112a1a1c25aadb2084d370418aec82937e22",
-    "changes":  "One-tap microphone: automatically send completed voice transcription and budget context to ChatGPT, with replies in chat. Widget mic follows the same flow. Financial entries still require approval; failed requests retain the transcript for retry."
+    "versionCode":  10,
+    "versionName":  "0.10",
+    "file":  "BudgetNotes-v0.10.apk",
+    "sha256":  "de3123ab830f4600a3ee530e7136597c48c040d2e73ebf78f6fb643e5537bd26",
+    "changes":  "Microphone moved to the top-right of every main screen, including all settings pages. Speak from anywhere and automatically open Chat for the reply. Widget microphone remains available."
 }
