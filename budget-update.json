@@ -1,7 +1,7 @@
 {
-    "versionCode":  5,
-    "versionName":  "0.5",
-    "file":  "BudgetNotes-v0.5.apk",
-    "sha256":  "95952ac37119bbc71c6296f415cf9e9eb67fd682e95547dba4197107a7d27c4e",
-    "changes":  "Added a rendered-page reader fallback for shared conversations when direct parsing fails. Open the conversation in the in-app browser and tap Read messages to review imported text. Existing paste and ZIP imports remain available."
+    "versionCode":  6,
+    "versionName":  "0.6",
+    "file":  "BudgetNotes-v0.6.apk",
+    "sha256":  "11047fa2aa57a386c507d2a3a4476f8a252a7611319b4bd6281514a43a51c271",
+    "changes":  "Expanded rendered chat recognition for newer layouts, added plain-text extraction fallback with review, and improved reader status messages."
 }
