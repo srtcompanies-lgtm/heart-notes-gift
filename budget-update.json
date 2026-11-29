@@ -1,7 +1,7 @@
 {
-    "versionCode":  8,
-    "versionName":  "0.8",
-    "file":  "BudgetNotes-v0.8.apk",
-    "sha256":  "0e8a7d97816cf638537c9e9b883c487eabfffaf7ed6fc383eab43cc2d0e0dd5e",
-    "changes":  "Conversation Continuity Engine: editable personality and long-term budget memory, learn from imported chat, review profile suggestions, rolling summaries with original chat preserved, and memory controls."
+    "versionCode":  9,
+    "versionName":  "0.9",
+    "file":  "BudgetNotes-v0.9.apk",
+    "sha256":  "39fd2e8f8e098853dce7f8fff4ae112a1a1c25aadb2084d370418aec82937e22",
+    "changes":  "One-tap microphone: automatically send completed voice transcription and budget context to ChatGPT, with replies in chat. Widget mic follows the same flow. Financial entries still require approval; failed requests retain the transcript for retry."
 }
