@@ -1,0 +1,7 @@
+{
+    "versionCode":  3,
+    "versionName":  "0.3",
+    "file":  "BudgetNotes-v0.3.apk",
+    "sha256":  "7799cdad64d8ffac8683cfa404c6aacc4f1ebf0994be74a234b11f0407845b58",
+    "changes":  "Fixed ChatGPT message-array request format; improved model selection and API error details; preserves failed voice/text entry for retry; added in-app update checks and verified APK installer."
+}
