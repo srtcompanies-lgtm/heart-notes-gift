@@ -1,7 +1,7 @@
 {
-    "versionCode":  114,
-    "versionName":  "1.0.0-alpha02",
-    "file":  "DroidDashboard-v1.0.0-alpha02.apk",
-    "sha256":  "9a55aebce14d85a44534ad9adbb4f1e4442cf71c6d4fb0d806909873be4ef201",
-    "changes":  "Automatic update checks, verified in-app APK installation, experimental ChatGPT account connection and spoken assistant. Existing offline commands preserved."
+    "versionCode":  115,
+    "versionName":  "1.0.0-alpha03",
+    "file":  "DroidDashboard-v1.0.0-alpha03.apk",
+    "sha256":  "fc35e0ec29018bd517ed10a61a70a7387df87fb7a98898a9ffd02ce54dbfdf63",
+    "changes":  "ChatGPT navigation handoff: interpret destination requests, find real places via Google Places, and start guidance after voice or touch confirmation. Nearby and open-now requests supported; existing updater retained."
 }
