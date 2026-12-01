@@ -1,0 +1,102 @@
+[
+  {
+    "_score": 69.75827,
+    "id": 80607,
+    "title": "Self-Portrait",
+    "artist_display": "Vincent van Gogh (Dutch, 1853\u20131890)",
+    "medium_display": "Oil on artist's board, mounted on cradled panel",
+    "is_public_domain": true,
+    "artwork_type_title": "Painting",
+    "image_id": "47c5bcb8-62ef-e5d7-55e7-f5121f409a30"
+  },
+  {
+    "_score": 478.5636,
+    "id": 80586,
+    "title": "Portrait of a Woman",
+    "artist_display": "Amedeo Modigliani\nItalian, 1884-1920",
+    "medium_display": "Oil on cardboard",
+    "is_public_domain": true,
+    "artwork_type_title": "Painting",
+    "image_id": "e458fc80-cb2e-f5c0-3c81-8c24b0bdc15b"
+  },
+  {
+    "_score": 88.51634,
+    "id": 95998,
+    "title": "Old Man with a Gold Chain",
+    "artist_display": "Rembrandt van Rijn (Dutch, 1606\u20131669)",
+    "medium_display": "Oil on panel",
+    "is_public_domain": true,
+    "artwork_type_title": "Painting",
+    "image_id": "3eaab3a3-2b47-9fdd-121c-050f6b8d9ccb"
+  },
+  {
+    "_score": 911.5615,
+    "id": 79768,
+    "title": "Portrait of a Young Man",
+    "artist_display": "John Wollaston (American, born England, c. 1710\u2013c. 1775)",
+    "medium_display": "Oil on canvas",
+    "is_public_domain": true,
+    "artwork_type_title": "Painting",
+    "image_id": "95e33ca7-2bbb-2954-ea06-8edcfa458541"
+  },
+  {
+    "_score": 75.3193,
+    "id": 15708,
+    "title": "Portrait of a Man with Gray Hair",
+    "artist_display": "Henry Raeburn (Scottish, 1756\u20131823)",
+    "medium_display": "Oil on canvas",
+    "is_public_domain": true,
+    "artwork_type_title": "Painting",
+    "image_id": "51a56e7e-ffa2-bb9e-7f16-99bc0b4b4d66"
+  },
+  {
+    "_score": 484.02414,
+    "id": 2179,
+    "title": "Portrait of a Man",
+    "artist_display": "Antonio Maria Esquivel (Spanish, 1806\u20131857)",
+    "medium_display": "Oil on canvas",
+    "is_public_domain": true,
+    "artwork_type_title": "Painting",
+    "image_id": "371ba960-c86a-ec5b-d5aa-40b510917c4c"
+  },
+  {
+    "_score": 472.48074,
+    "id": 20686,
+    "title": "Portrait of a Woman",
+    "artist_display": "Jean L\u00e9on G\u00e9r\u00f4me (French, 1824\u20131904)",
+    "medium_display": "Oil on canvas",
+    "is_public_domain": true,
+    "artwork_type_title": "Painting",
+    "image_id": "99c39143-a45c-5fa1-ddd3-0dae633fbb87"
+  },
+  {
+    "_score": 686.2567,
+    "id": 16151,
+    "title": "Portrait of a Gentleman",
+    "artist_display": "Ridolfo Ghirlandaio (Italian, 1483\u20131561)",
+    "medium_display": "Oil, with tempera (?), on panel, transferred to canvas",
+    "is_public_domain": true,
+    "artwork_type_title": "Painting",
+    "image_id": "db37b494-6b09-18ce-a618-0b16352f33a2"
+  },
+  {
+    "_score": 449.49466,
+    "id": 79765,
+    "title": "Portrait of a Woman",
+    "artist_display": "John Wollaston (American, born England, c. 1710\u2013c. 1775)",
+    "medium_display": "Oil on canvas",
+    "is_public_domain": true,
+    "artwork_type_title": "Painting",
+    "image_id": "b4d42569-997a-6d5e-0d21-67956efbd56e"
+  },
+  {
+    "_score": 466.28632,
+    "id": 864,
+    "title": "Portrait of a Man with a Pink",
+    "artist_display": "Quentin Massys (Netherlandish, 1466-1530)",
+    "medium_display": "Oil on panel",
+    "is_public_domain": true,
+    "artwork_type_title": "Painting",
+    "image_id": "f731615e-ee25-f8e5-b957-69635e1e2d60"
+  }
+]
