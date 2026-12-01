@@ -96,4 +96,24 @@ const oldStage=graphicalStage;
 graphicalStage=function(m){return oldStage(m).replace('<div class="stage-vignette">','<div class="cinema-lights"></div><div class="stage-vignette">')}
 })();
 
+
+(function(){
+let spoken='',voiceOn=false;
+try{voiceOn=localStorage.getItem('damage.voice')==='1'}catch{}
+function voice(text){if(!voiceOn||typeof speechSynthesis==='undefined'||text===spoken)return;spoken=text;let u=new SpeechSynthesisUtterance(text);u.rate=.86;u.pitch=.82;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function human(x,side,i,m){
+ const selected=target===x.id,hit=impact&&impact[x.id]>0,dead=x.dead,enemy=side==='enemy',statusText=dead?'LOST':x.injury>=75?'CRITICAL':x.fear>=70?'TERRIFIED':x.injury>=45?'INJURED':'';
+ return '<button class="pov-human '+side+' slot'+i+(selected?' selected':'')+(dead?' dead':'')+(hit?' hit':'')+'" data-act="'+(enemy&&!dead&&!m.done?'target:':'inspect:')+esc(x.id)+'" aria-label="'+esc(x.name+' '+(100-x.injury)+' health')+'">'+portrait(x)+'<span class="pov-person-label">'+esc(x.name.split(' ')[0])+'<i><b style="width:'+(100-x.injury)+'%"></b></i><small>'+statusText+'</small></span>'+(hit?'<em class="hit-number">-'+impact[x.id]+'</em>':'')+'</button>'
+}
+graphicalStage=function(m){
+ const rival=m.ai,own=m.player,detail=[...rival.lives,...own.lives].find(x=>x.id===(target||inspected)),line=(m.rivalLine||'House Vesper: Show me what you can do.').replace(/^House Vesper: /,'');
+ voice(line);
+ let round=m.done?(m.winner==='player'?'VICTORY':m.winner==='draw'?'DRAW':'DEFEAT'):'ROUND '+m.round+' / 18';
+ return '<section class="pov game-stage"><div class="pov-window"></div><div class="pov-lights"></div><div class="pov-far">'+rival.lives.map((x,i)=>human(x,'enemy',i,m)).join('')+'<div class="pov-opponent"><div class="pov-chair"></div>'+portrait({id:'c0',name:'Vesper',trait:'Stoic',injury:0})+'<span>HOUSE VESPER</span></div></div><div class="pov-speech">“'+esc(line)+'”</div><div class="pov-table"><div class="pov-felt"><div class="pov-round">'+round+'</div><div class="pov-deck"><i></i><i></i><i></i></div></div></div><div class="pov-near">'+own.lives.map((x,i)=>human(x,'ally',i,m)).join('')+'</div><div class="pov-wager"><span>YOUR LIVES '+D.living(own).length+'/4</span><span>VESPER '+D.living(rival).length+'/4</span></div>'+(detail?'<div class="pov-inspect"><b>'+esc(detail.name)+'</b><small>'+esc(detail.trait)+' · '+(100-detail.injury)+' HP · Fear '+Math.round(detail.fear)+'</small><p>'+esc((detail.lines||[]).at(-1)||D.traits[detail.trait].desc)+'</p></div>':'')+'</section>'
+};
+const baseHand=graphicalHand;graphicalHand=function(m){return baseHand(m).replace('<h3>Your hand</h3>','<h3>Your cards</h3>').replace('Tap a rival Life','Choose a Life across the table')};
+const baseArena=arena;arena=function(){let html=baseArena();if(!p.active)return html;return html.replace('<div class="game-top">','<div class="game-top pov-top">').replace('<h2>The Vesper table</h2>','<h2>The Vesper table</h2><button class="voice-toggle" data-act="voice">'+(voiceOn?'Sound on':'Sound off')+'</button>')};
+if(typeof window!=='undefined')document.addEventListener('click',e=>{let b=e.target.closest('[data-act="voice"]');if(!b)return;voiceOn=!voiceOn;try{localStorage.setItem('damage.voice',voiceOn?'1':'0')}catch{}if(!voiceOn&&typeof speechSynthesis!=='undefined')speechSynthesis.cancel();spoken='';render()},true);
+})();
+
 save();render();
