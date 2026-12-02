@@ -1,7 +1,7 @@
 {
-    "versionCode":  118,
-    "versionName":  "1.0.0-alpha06",
-    "file":  "DroidDashboard-v1.0.0-alpha06.apk",
-    "sha256":  "c6daa79969e74198f8758400cfdd1377c48db499c17570547613bbfae11cf2a9",
-    "changes":  "Fix disabled Open App and VIDEO / PiP buttons. Stationary GPS updates no longer require movement; parked confirmation if GPS is unavailable, clear feedback when movement is detected, and preserve existing app task on launch."
+    "versionCode":  119,
+    "versionName":  "1.0.0-alpha07",
+    "file":  "DroidDashboard-v1.0.0-alpha07.apk",
+    "sha256":  "ce917050e7adbd185a19bec4e7a54b3352575893fc42002f9bc1b3e1186c8eee",
+    "changes":  "Experimental direct Brave PiP request via Android 13+ ActivityOptions.makeLaunchIntoPip. Separate manual fallback and rejection feedback. Test parked only; Android or Brave may ignore the request or show the whole app. No confirmed video-only embedding."
 }
