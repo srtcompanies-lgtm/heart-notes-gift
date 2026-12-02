@@ -116,4 +116,22 @@ const baseArena=arena;arena=function(){let html=baseArena();if(!p.active)return 
 if(typeof window!=='undefined')document.addEventListener('click',e=>{let b=e.target.closest('[data-act="voice"]');if(!b)return;voiceOn=!voiceOn;try{localStorage.setItem('damage.voice',voiceOn?'1':'0')}catch{}if(!voiceOn&&typeof speechSynthesis!=='undefined')speechSynthesis.cancel();spoken='';render()},true);
 })();
 
+
+(function(){
+const layout={"rival": [45.0, 43.75, 10.0, 10.5], "enemy0": [19.048, 45.375, 11.548, 10.875], "enemy1": [31.548, 44.125, 9.048, 10.625], "enemy2": [59.286, 42.25, 9.286, 12.5], "enemy3": [68.929, 42.125, 14.167, 14.125], "ally0": [0.0, 50.125, 37.024, 49.875], "ally1": [3.452, 43.25, 16.667, 34.125], "ally2": [80.595, 47.375, 16.905, 30.25], "ally3": [66.31, 50.875, 32.5, 49.125]};
+const place=k=>{let [x,y,w,h]=layout[k];return 'left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%'};
+function actor(x,k,enemy){
+ let dead=x.dead,selected=target===x.id,hit=impact&&impact[x.id]>0;
+ let act=(enemy&&!dead?'target:':'inspect:')+esc(x.id),[left,top,w,h]=layout[k],near=k==='ally0'||k==='ally3',lx=near?(k==='ally0'?18:82):left+w/2,ly=near?75:top-1.2;
+ return '<button class="cinematic-actor pov-human '+(dead?'fallen ':'')+(selected?'chosen-actor ':'')+(hit?'struck ':'')+'" style="'+place(k)+'" data-act="'+act+'" aria-label="'+esc(x.name+' '+Math.max(0,100-x.injury)+' health')+'"><img src="art/'+k+'-sprite.webp" alt="" draggable="false">'+(hit?'<strong class="actor-impact">-'+impact[x.id]+'</strong>':'')+'</button><button class="actor-label cinematic-name '+(selected?'name-selected':'')+'" style="left:'+lx+'%;top:'+ly+'%" data-act="'+act+'" aria-label="'+esc(x.name)+'">'+esc(x.name.split(' ')[0])+'<span class="actor-health"><i style="width:'+Math.max(0,100-x.injury)+'%"></i></span>'+ (dead?'LOST':x.injury>=75?'CRITICAL':x.fear>=70?'AFRAID':'')+'</button>';
+}
+const previousStage=graphicalStage;
+graphicalStage=function(m){
+ previousStage(m); // preserve optional spoken rival dialogue
+ let detail=[...m.player.lives,...m.ai.lives].find(x=>x.id===(target||inspected)),line=(m.rivalLine||'House Vesper: Your move.').replace(/^House Vesper: /,'');
+ let outcome=m.done?(m.winner==='player'?'VICTORY':m.winner==='draw'?'DRAW':'DEFEAT'):'ROUND '+m.round+' / 18';
+ return '<section class="cinematic-stage game-stage"><img class="casino-room" src="art/arena-room.webp" alt="The Vesper Club private casino"><div class="cinematic-rival pov-opponent" style="'+place('rival')+'"><img src="art/rival-sprite.webp" alt="House Vesper"><span>VESPER</span></div>'+m.ai.lives.map((x,i)=>actor(x,'enemy'+i,true)).join('')+m.player.lives.map((x,i)=>actor(x,'ally'+i,false)).join('')+'<div class="cinematic-score"><span>YOU '+D.living(m.player).length+'/4</span><b>'+outcome+'</b><span>VESPER '+D.living(m.ai).length+'/4</span></div><div class="cinematic-line"><small>HOUSE VESPER</small>“'+esc(line)+'”</div>'+(detail?'<div class="cinematic-detail"><b>'+esc(detail.name)+'</b><small>'+esc(detail.trait)+' · '+Math.max(0,100-detail.injury)+' HP · Fear '+Math.round(detail.fear)+'</small><span>'+esc((detail.lines||[]).at(-1)||D.traits[detail.trait].desc||'')+'</span></div>':'')+'</section>';
+}
+})();
+
 save();render();

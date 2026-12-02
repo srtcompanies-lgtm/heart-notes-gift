@@ -1,0 +1,14 @@
+{
+  "source": "Innerscene 3D Parts Library; models adapted from MakeHuman CC0 assets",
+  "license": "CC0 1.0",
+  "models": [
+    "https://www.innerscene.com/tools/library/3d-parts/seated-upright-3d-person-seated-c6901f24",
+    "https://www.innerscene.com/tools/library/3d-parts/seated-conversation-3d-person-seated-c5931842",
+    "https://www.innerscene.com/tools/library/3d-parts/perched-on-a-seat-edge-3d-person-seated-6fc97fbc",
+    "https://www.innerscene.com/tools/library/3d-parts/seated-leaning-forward-3d-person-seated-54eefd12",
+    "https://www.innerscene.com/tools/library/3d-parts/seated-turning-aside-3d-person-seated-2c3739dd",
+    "https://www.innerscene.com/tools/library/3d-parts/seated-shoulder-stretch-3d-person-seated-b08abd22",
+    "https://www.innerscene.com/tools/library/3d-parts/seated-reading-3d-person-seated-a5ebe9b3"
+  ],
+  "environment": "Original Blender scene and rendering by Damage project"
+}
