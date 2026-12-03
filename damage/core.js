@@ -81,5 +81,82 @@ function emergency(p,r=Math.random){if(p.active||p.roster.filter(x=>!x.dead&&!x.
 function admit(p,id){if(p.active)throw Error('Match active');const x=p.roster.find(z=>z.id===id);if(!x||x.dead||x.treatment||!x.injury||p.credits<20)throw Error('Cannot admit');p.credits-=20;x.treatment=Math.max(1,Math.ceil(x.injury/35));p.selected=p.selected.filter(i=>i!==id)}
 function advance(p){if(p.active)throw Error('Match active');for(const x of p.roster)if(!x.dead&&x.treatment){x.injury=Math.max(0,x.injury-45);x.treatment--;if(x.treatment===0&&x.injury>0)x.treatment=1}}
 function unlock(p,k){if(p.active||!cards[k]||p.unlocked.includes(k)||p.credits<60)throw Error('Cannot unlock');p.credits-=60;p.unlocked.push(k)}
-return {traits,cards,starter,begin,play,settle,recruit,emergency,admit,advance,unlock,mood,psychic,living,reply,retorts};
+
+// Grand arena: six contestants, independent tactical boards, persistent units and supports.
+// Human Lives are never placed on the virtual field; breaches are the only direct injury route.
+const houses=['House Vesper','House Meridian','House Obsidian','House Aurelia','House Zenith'];
+const grandNames=['Mika Sol','Rhea Cael','Orin Beck','Nia Ward','Luca Venn','Aris Hale','Tess Rook','Iris Dane','Emry Voss','Jalen Ardent','Lira Morn','Kellan Sable','Riven Ash','Dara Quill','Niko Soren','Aven Ro','Soren Vail','Lyra Nox','Cassian Wren','Elara Fen'];
+const unitProfiles={pressure:['Lancer',18,34],rupture:['Siege walker',30,22],dread:['Wraith',15,26],vengeance:['Revenant',23,30],feint:['Interceptor',21,27],gamble:['Wildcard',25,25]};
+const supportProfiles={resolve:['Bulwark',32,3],shelter:['Aegis',24,3],rally:['Relay',12,3],mercy:['Sanctuary',36,2]};
+function setupBoard(s,id){s.id=id;s.front=Array(5).fill(null);s.back=Array(5).fill(null);s.energy=3;s.grief=0;s.field=null;return s}
+function beginGrand(p,difficulty='standard',r=Math.random){
+ const m=begin(p,difficulty,r);m.kind='grand';m.player=setupBoard(m.player,'you');
+ const base=m.ai.pile.concat(m.ai.hand,m.ai.discard);
+ m.rivals=houses.map((name,i)=>setupBoard(side(name,Array.from({length:4},(_,j)=>person('g'+i+'-'+j,grandNames[i*4+j],tk[(i+j+2)%tk.length])),base,r),'house'+i));
+ for(const rival of m.rivals)draw(rival,r);
+ delete m.ai;m.log=['Six contestants enter the Sovereign arena. Deploy constructs and supports. Only a breach can harm a human Life.'];m.rivalLine='House Vesper: Try not to embarrass yourself.';m.lastEvents=[];m.field=null;return m
+}
+function grandSides(m){return [m.player,...m.rivals]}
+function grandAlive(s){return living(s).length>0}
+function grandCost(k,mode){return mode==='deploy'?(cards[k].power>=35?3:2):mode==='field'?3:1}
+function grandActions(m,s,k,mode,foe,lane,life){
+ if(!Number.isInteger(lane)||lane<0||lane>4)return 'Choose a lane';
+ if(mode==='deploy'){if(!unitProfiles[k])return 'Choose an attack card';if(s.front[lane])return 'Front slot occupied'}
+ else if(mode==='set'){if(!supportProfiles[k])return 'Choose a guard or support card';if(s.back[lane])return 'Support slot occupied'}
+ else if(mode==='field'){if(!['vengeance','dread','rally','resolve'].includes(k))return 'This card cannot control the field'}
+ else if(mode==='strike'){if(!unitProfiles[k])return 'Choose an attack card';if(!foe||foe===s||!grandAlive(foe))return 'Choose an active rival';if(!s.front[lane])return 'Deploy a construct in this lane first';if(!foe.front[lane]&&!living(foe).some(x=>x.id===life))return 'Select an exposed Life'}
+ else return 'Choose an action';
+ if(s.energy<grandCost(k,mode))return 'Not enough focus';return null
+}
+function grandLog(m,msg){m.log.push(msg);m.lastEvents.push(msg)}
+function grandAttack(m,s,foe,lane,power,life,k){
+ if(!grandAlive(foe))return;
+ const guard=foe.back[lane];let shield=guard?guard.guard:0;
+ if(foe.field==='resolve')shield+=6;if(k==='feint')shield=Math.floor(shield*.45);
+ if(guard){guard.hp-=Math.max(1,Math.round(power*.5));if(guard.hp<=0){foe.back[lane]=null;grandLog(m,foe.name+' loses '+guard.name+' in lane '+(lane+1))}}
+ let damage=Math.max(0,Math.round(power-shield*psychic(foe).guardMultiplier*.55));
+ const unit=foe.front[lane];if(unit){unit.hp-=damage;grandLog(m,s.name+' hits '+foe.name+' '+unit.name+' for '+damage);if(unit.hp<=0){foe.front[lane]=null;grandLog(m,foe.name+' loses its '+unit.name)}return}
+ const victim=living(foe).find(x=>x.id===life)||living(foe).sort((a,b)=>b.injury-a.injury)[0];
+ if(victim&&damage>0){const n=Math.max(1,Math.round(damage*.72));harm(foe,victim,n,m.log);m.lastEvents.push('BREACH: '+victim.name+' takes '+n+' injury');if(k==='dread')for(const x of living(foe))change(x,'fear',12*psychic(foe).dreadResistance)}
+}
+function executeGrand(m,s,k,mode,foe,lane,life,r){
+ s.energy-=grandCost(k,mode);
+ if(mode==='deploy'){let [name,atk,hp]=unitProfiles[k];s.front[lane]={key:k,name,atk,hp,maxHp:hp};grandLog(m,s.name+' deploys '+name+' in lane '+(lane+1))}
+ if(mode==='set'){let [name,guard,ttl]=supportProfiles[k];s.back[lane]={key:k,name,guard,hp:guard,ttl:ttl+1};support(s,k);grandLog(m,s.name+' establishes '+name)}
+ if(mode==='field'){s.field=k;m.field={owner:s.id,key:k,ttl:4};for(const other of grandSides(m))if(other!==s)other.field=null;support(s,k);grandLog(m,s.name+' claims field control: '+cards[k].name)}
+ if(mode==='strike'){let u=s.front[lane];let power=attack(s,k,r)+Math.round(u.atk*.55);if(s.field==='vengeance')power+=8;if(s.field==='dread')power+=4;grandAttack(m,s,foe,lane,power,life,k);if(foe.front[lane]){u.hp-=Math.round(foe.front[lane].atk*.3);if(u.hp<=0){s.front[lane]=null;grandLog(m,s.name+' loses its '+u.name+' to retaliation')}}}
+}
+function grandAI(m,s,r){
+ if(!grandAlive(s))return;
+ let foes=grandSides(m).filter(x=>x!==s&&grandAlive(x));if(!foes.length)return;
+ let foe=foes[Math.floor(r()*foes.length)],opts=[];
+ s.hand.forEach((k,i)=>{for(let lane=0;lane<5;lane++){
+ for(let mode of ['deploy','set','strike','field']){
+ let life=living(foe).sort((a,b)=>b.injury-a.injury)[0]?.id;
+ if(grandActions(m,s,k,mode,foe,lane,life))continue;
+ let score=mode==='deploy'?35+(s.front.filter(Boolean).length<2?25:0):mode==='set'?15+(s.front[lane]?12:0):mode==='strike'?42+(foe.front[lane]?0:20):17;
+ if(mode==='strike'&&foe===m.player&&m.difficulty==='hard')score+=10;
+ opts.push({i,k,mode,foe,lane,life,score:score+r()*20});
+ }}});opts.sort((a,b)=>b.score-a.score);let a=opts[0];if(!a){s.energy=Math.min(6,s.energy+1);return}
+ s.hand.splice(a.i,1);s.discard.push(a.k);executeGrand(m,s,a.k,a.mode,a.foe,a.lane,a.life,r)
+}
+function playGrand(p,index,mode,foeId,lane,life,r=Math.random){
+ let m=p.active;if(!m||m.kind!=='grand'||m.done)throw Error('No active grand match');
+ let s=m.player,k=s.hand[index],foe=m.rivals.find(x=>x.id===foeId);
+ if(mode!=='pass'){if(!k)throw Error('Choose a card');let err=grandActions(m,s,k,mode,foe,lane,life);if(err)throw Error(err)}
+ m.lastEvents=[];grandLog(m,'ROUND '+m.round);
+ if(mode==='pass'){s.energy=Math.min(6,s.energy+2);grandLog(m,'You conserve focus.')}else{s.hand.splice(index,1);s.discard.push(k);executeGrand(m,s,k,mode,foe,lane,life,r)}
+ for(let rival of m.rivals)grandAI(m,rival,r);
+ for(const side of grandSides(m)){
+ if(!grandAlive(side))continue;pulse(side);
+ for(let i=0;i<5;i++){let b=side.back[i];if(b){if(b.key==='rally')for(const x of living(side))change(x,'hope',4);if(b.key==='mercy')for(const x of living(side))change(x,'fear',-3);if(--b.ttl<=0)side.back[i]=null}}
+ side.energy=Math.min(6,side.energy+2);draw(side,r);
+ }
+ if(m.field&&--m.field.ttl<=0){grandSides(m).forEach(x=>x.field=null);m.field=null}
+ const survivors=m.rivals.filter(grandAlive);m.rivalLine=(foe||survivors[0]||m.rivals[0]).name+': '+['You will regret that move.','Is that all you have?','The field belongs to me.','Your Lives look nervous.'][(m.round-1)%4];
+ m.log=m.log.slice(-150);
+ if(!grandAlive(s)||!survivors.length||m.round>=18){const strength=x=>living(x).reduce((n,y)=>n+100-y.injury,0)+x.front.filter(Boolean).length*5;const ranked=grandSides(m).sort((a,b)=>strength(b)-strength(a));m.winner=!grandAlive(s)?'ai':!survivors.length?'player':ranked[0]===s?(strength(s)===strength(ranked[1])?'draw':'player'):'ai';m.done=true}else m.round++;
+ return m
+}
+return {traits,cards,starter,begin,play,settle,recruit,emergency,admit,advance,unlock,mood,psychic,living,reply,retorts,beginGrand,playGrand,grandActions,grandCost,unitProfiles,supportProfiles};
 });
