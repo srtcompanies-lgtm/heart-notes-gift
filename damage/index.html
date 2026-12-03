@@ -40,4 +40,37 @@
 @keyframes cinematic-hit{0%{filter:brightness(2) sepia(1) saturate(5)}25%{transform:translateX(2px);filter:brightness(1.2)}50%{transform:translateX(-2px)}100%{transform:none;filter:none}}
 @media(max-width:760px){.cinematic-stage.game-stage{max-width:min(100%,calc((100dvh - 360px)*840/800));margin:0 auto}.cinematic-stage .actor-label{font-size:8px;padding:2px}.cinematic-line{font-size:11px}}
 
-</style></head><body><header><div><div class="brand">DAMAGE</div><div class="sub">The Vesper Club · Solo</div></div><nav id="nav" aria-label="Game rooms"></nav><div id="balance"></div><a class="home-link" href="../index.html" title="Apps home" aria-label="Apps home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></a></header><main id="app"></main><footer>VESPER CLUB · PRIVATE PLAYTEST · v0.6</footer><script src="core.js?v=06"></script><script src="ui.js?v=06"></script></body></html>
+
+.psychic-stage{--psy-fear:0;--psy-anger:0;--psy-grief:0;--psy-hope:0;--psy-calm:0;--psy-motion:0;--psy-dark:0;--psy-blur:0px;--psy-sat:1;--psy-contrast:1;--psy-bright:1;--psy-shift:0px}
+.psychic-stage .casino-room,.psychic-stage .cinematic-actor img,.psychic-stage .cinematic-rival img{filter:saturate(var(--psy-sat)) contrast(var(--psy-contrast)) brightness(var(--psy-bright));transition:filter .6s}
+.psychic-stage .casino-room{filter:saturate(var(--psy-sat)) contrast(var(--psy-contrast)) brightness(var(--psy-bright)) blur(var(--psy-blur));transform:translateX(var(--psy-shift))}
+.psychic-stage .cinematic-actor.chosen-actor img{filter:drop-shadow(0 0 4px #ffd88d) drop-shadow(0 0 7px #f1b758)}
+.psychic-overlay,.psychic-overlay>div,.psy-anger{position:absolute;inset:0;width:100%;height:100%;pointer-events:none!important}
+.psychic-overlay{z-index:5;overflow:hidden}
+.psy-fear{background:radial-gradient(ellipse at 50% 48%,transparent 24%,rgba(31,6,63,.34) 64%,#090311 100%);opacity:var(--psy-dark);box-shadow:inset 0 0 60px #200d4d}
+.psy-grief{background:radial-gradient(ellipse at 52% 53%,transparent 30%,#a2bac9 100%);opacity:calc(var(--psy-grief)*.38)}
+.psy-hope{background:radial-gradient(ellipse at 50% 85%,#ffe6a8 0%,transparent 68%);opacity:calc(var(--psy-hope)*.30);mix-blend-mode:screen}
+.psy-calm{box-shadow:inset 0 0 36px #54d5ff;opacity:calc(var(--psy-calm)*.28)}
+.psy-anger{opacity:calc(var(--psy-anger)*.68);filter:drop-shadow(0 0 4px #ff3f32);background:radial-gradient(ellipse,transparent 55%,#b00c0c88 100%)}
+.psy-particles{opacity:calc(var(--psy-hope)*.9)}
+.psy-particles i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe29b;box-shadow:0 0 7px 2px #ffcc55;animation:psy-drift 12s ease-in-out infinite;animation-delay:var(--delay);animation-play-state:running}
+.psy-memory{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;opacity:calc(var(--psy-grief)*.48);color:#e0edf5;text-shadow:0 2px 6px #000;font-size:11px}
+.psy-memory img{width:24%;height:28%;object-fit:cover;mask-image:radial-gradient(ellipse,#000 30%,transparent 72%);filter:grayscale(1)}
+.psy-memory small{display:block;text-align:center;font-size:9px}
+.psy-panel{max-width:700px;margin:5px auto 0;border:1px solid #6b7f8b66;background:#101b24;color:#c7d7e1;border-radius:5px;font-size:12px}
+.psy-panel summary{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;cursor:pointer;gap:6px}
+.psy-panel summary b{font-size:11px;color:#e0c695;margin-left:5px}
+.psy-mini{display:flex;gap:3px}.psy-mini i{width:8px;height:8px;border-radius:50%;background:var(--emotion)}
+.emotion-fear{--emotion:#ad80e8}.emotion-anger{--emotion:#f17c68}.emotion-grief{--emotion:#a3b0be}.emotion-hope{--emotion:#e9c16c}.emotion-calm{--emotion:#66c9e8}
+.psy-body{padding:8px;border-top:1px solid #6b7f8b44}
+.psy-metergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.psy-meter>span,.psy-slider>span{display:flex;justify-content:space-between;gap:5px;text-transform:capitalize}
+.psy-meter b{color:var(--emotion)}.psy-meter>div{height:5px;background:#283744;overflow:hidden;border-radius:3px;margin:3px 0}.psy-meter i{display:block;height:100%;background:var(--emotion)}
+.psy-meter small{display:block;color:#96a7b6;font-size:10px}
+.psy-modifiers{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:6px 0;border-top:1px solid #8293a044}.psy-modifiers b{color:#e0c695}
+.psy-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}.psy-slider{display:block}.psy-slider input{width:100%;accent-color:#bda478;min-height:24px}
+.psy-preview{margin-top:9px}.psy-preview>div{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.psy-preview button{min-height:30px;padding:4px 7px;font-size:11px;text-transform:capitalize}.psy-preview button.active{border-color:#f1ce8b;background:#4d402a}
+@keyframes psy-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-1 * var(--psy-drift,0px)))}}
+@media(prefers-reduced-motion:reduce){.psychic-stage .casino-room{transform:none;filter:saturate(var(--psy-sat)) brightness(var(--psy-bright))}.psychic-overlay *{animation:none!important;transition:none!important}}
+
+</style></head><body><header><div><div class="brand">DAMAGE</div><div class="sub">The Vesper Club · Solo</div></div><nav id="nav" aria-label="Game rooms"></nav><div id="balance"></div><a class="home-link" href="../index.html" title="Apps home" aria-label="Apps home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></a></header><main id="app"></main><footer>VESPER CLUB · PRIVATE PLAYTEST · v0.7</footer><script src="core.js?v=07"></script><script src="ui.js?v=07"></script></body></html>

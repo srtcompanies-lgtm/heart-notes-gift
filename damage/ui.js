@@ -134,4 +134,42 @@ graphicalStage=function(m){
 }
 })();
 
+
+(function(){
+ const defaults={visual:65,motion:25,audio:0,memories:true};
+ let prefs={...defaults};try{prefs={...defaults,...JSON.parse(localStorage.getItem('damage.psychic.settings')||'{}')}}catch{}
+ const savePrefs=()=>{try{localStorage.setItem('damage.psychic.settings',JSON.stringify(prefs))}catch{}};
+ const clamp=(x)=>Math.min(100,Math.max(0,Number(x)||0));
+ const emotions=['fear','anger','grief','hope','calm'];
+ const descriptions={fear:'Tunnel vision · unstable perception',anger:'Crimson pressure · aggressive focus',grief:'Muted color · echoes of lost Lives',hope:'Golden warmth · stronger support',calm:'Cool clarity · stronger defense'};
+ let ctx=null,master=null,tone=null,pulse=null,lastSoundRound=-1,preview=null;
+ function stopAudio(){if(pulse){clearInterval(pulse);pulse=null}if(master&&ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.12)}}
+ function sound(s){
+  if(!ctx||!master)return;
+  if(!prefs.audio||!s){stopAudio();return}
+  let v=prefs.audio/100,rate=60+s.fear*.85+s.anger*.4-s.calm*.3;
+  master.gain.setTargetAtTime(v*.12,ctx.currentTime,.25);
+  tone.frequency.setTargetAtTime(45+s.anger*.4-s.grief*.16,ctx.currentTime,.3);
+  if(pulse)clearInterval(pulse);
+  function beat(){if(ctx.state!=='running')return;let t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(78,t);o.frequency.exponentialRampToValueAtTime(36,t+.16);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((s.fear*.007+s.anger*.004+.035)*v,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.26)}
+  pulse=setInterval(beat,Math.max(340,60000/rate));beat();
+ }
+ function unlockAudio(){if(typeof window==='undefined'||!prefs.audio)return;try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=new C();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);tone=ctx.createOscillator();tone.type='sine';tone.frequency.value=45;tone.connect(master);tone.start()}if(ctx.state==='suspended')ctx.resume().catch(()=>{})}catch{}}
+ function state(m){if(preview){let q={fear:0,anger:0,grief:0,hope:0,calm:0,combination:null};q[preview]=85;return q}return D.psychic(m.player)}
+ function variables(s){let v=clamp(prefs.visual)/100,m=clamp(prefs.motion)/100;return '--psy-fear:'+s.fear/100*v+';--psy-anger:'+s.anger/100*v+';--psy-grief:'+s.grief/100*v+';--psy-hope:'+s.hope/100*v+';--psy-calm:'+s.calm/100*v+';--psy-motion:'+m+';--psy-drift:'+ (m*8)+'px;--psy-dark:'+Math.min(.72,s.fear/100*v*.88)+';--psy-blur:'+ (s.fear/100*v*m*3)+'px;--psy-sat:'+Math.max(.25,1-s.grief/100*v*.78+s.anger/100*v*.18)+';--psy-contrast:'+(1+s.anger/100*v*.22)+';--psy-bright:'+(1+s.hope/100*v*.12-s.grief/100*v*.18)+';--psy-shift:'+(s.fear/100*v*m*1.3)+'px'}
+ function overlay(m,s){const lost=m.player.lives.filter(x=>x.dead).at(-1);
+ return '<div class="psychic-overlay" aria-hidden="true"><div class="psy-fear"></div><div class="psy-grief"></div><div class="psy-hope"></div><div class="psy-calm"></div><svg class="psy-anger" viewBox="0 0 1000 800" preserveAspectRatio="none"><g fill="none" stroke="#ff4436" stroke-width="1.4"><path d="M0 0L130 75 91 150 220 185 171 245M0 410L77 330 45 240 130 180M1000 0L870 90 914 160 788 222M1000 560L924 480 960 390 856 340M0 800L145 699 93 621M1000 800L880 707 930 650"/></g></svg><div class="psy-particles">'+Array.from({length:20},(_,i)=>'<i style="left:'+((i*71+13)%100)+'%;top:'+((i*37+19)%100)+'%;--delay:'+(-i*.6)+'s"></i>').join('')+'</div>'+(prefs.memories&&lost&&s.grief>20?'<div class="psy-memory">'+'<img src="art/ally'+m.player.lives.indexOf(lost)+'-sprite.webp" alt="">'+'<span>'+esc(lost.name)+'<small>Echo of a lost Life</small></span></div>':'')+'</div>';
+ }
+ function control(k,label){return '<label class="psy-slider"><span>'+label+' <output>'+prefs[k]+'%</output></span><input type="range" min="0" max="100" step="5" value="'+prefs[k]+'" data-psy-setting="'+k+'"></label>'}
+ function panel(m,s){const real=D.psychic(m.player);return '<details class="psy-panel" '+(preview?'open':'')+'><summary><span>Psychic field <b>'+esc(real.combination||'Mixed state')+'</b></span><span class="psy-mini">'+emotions.map(k=>'<i class="emotion-'+k+'" title="'+k+' '+Math.round(real[k])+'" style="opacity:'+(.18+real[k]/100*.82)+'"></i>').join('')+'</span></summary><div class="psy-body"><div class="psy-metergrid">'+emotions.map(k=>'<div class="psy-meter emotion-'+k+'"><span>'+k+' <b>'+Math.round(real[k])+'</b></span><div><i style="width:'+real[k]+'%"></i></div><small>'+descriptions[k]+'</small></div>').join('')+'</div><div class="psy-modifiers"><span>Attack <b>'+Math.round(real.attackMultiplier*100)+'%</b></span><span>Guard <b>'+Math.round(real.guardMultiplier*100)+'%</b></span><span>Support <b>'+Math.round(real.supportMultiplier*100)+'%</b></span><span>Hand <b>'+(real.grief>=65?3:4)+'</b></span></div><p class="muted">Emotions blend automatically. Veteran Lives have stronger psychic bonds. Loss increases grief; rally and mercy help recovery.</p><div class="psy-settings">'+control('visual','Visual intensity')+control('motion','Motion and distortion')+control('audio','Psychic audio')+'<label><input type="checkbox" data-psy-setting="memories" '+(prefs.memories?'checked':'')+'> Memory echoes</label></div><div class="psy-preview"><small>Preview only (does not change the match)</small><div>'+['live',...emotions].map(k=>'<button type="button" class="'+((preview||'live')===k?'active':'')+'" data-psy-preview="'+k+'">'+k+'</button>').join('')+'</div></div></div></details>'}
+ const base=graphicalStage;graphicalStage=function(m){let s=state(m);let html=base(m);return html.replace('class="cinematic-stage game-stage"','class="cinematic-stage game-stage psychic-stage" style="'+variables(s)+'"').replace('</section>',overlay(m,s)+'</section>')+panel(m,s)};
+ const renderBase=render;render=function(){let open=typeof document.querySelector==='function'&&document.querySelector('.psy-panel')?.open;renderBase();if(open){let el=document.querySelector('.psy-panel');if(el)el.open=true}if(ctx){if(page==='arena'&&p.active&&!p.active.done){if(lastSoundRound!==p.active.round){lastSoundRound=p.active.round;sound(state(p.active))}}else{stopAudio();lastSoundRound=-1}}};
+ if(typeof window!=='undefined'){
+ document.addEventListener('input',e=>{let k=e.target.dataset?.psySetting;if(!k)return;prefs[k]=k==='memories'?e.target.checked:clamp(e.target.value);savePrefs();if(e.target.previousElementSibling?.querySelector('output'))e.target.previousElementSibling.querySelector('output').textContent=prefs[k]+'%';let stage=document.querySelector('.psychic-stage');if(stage&&p.active)stage.style.cssText=variables(state(p.active));if(k==='audio'){unlockAudio();sound(p.active?state(p.active):null)}if(k==='memories')render()});
+ document.addEventListener('click',e=>{let b=e.target.closest('[data-psy-preview]');if(b){preview=b.dataset.psyPreview==='live'?null:b.dataset.psyPreview;unlockAudio();render();sound(p.active?state(p.active):null);return}if(e.target.closest('[data-act]')){unlockAudio();if(e.target.closest('[data-act="start"],[data-act="settle"],[data-act="concede"]'))preview=null;if(e.target.closest('[data-act="play"]'))preview=null}},true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio();else if(p.active&&page==='arena'&&!p.active.done)sound(state(p.active))});
+ window.addEventListener('pagehide',stopAudio);
+ }
+})();
+
 save();render();
