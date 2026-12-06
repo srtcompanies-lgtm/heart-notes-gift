@@ -1,7 +1,7 @@
 {
-    "versionCode":  122,
-    "versionName":  "1.0.0-alpha10",
-    "file":  "DroidDashboard-v1.0.0-alpha10.apk",
-    "sha256":  "6dea5b67246bdcce8766694a1debbe7f1cdbba18e996beb367ad140965194f31",
-    "changes":  "ChatGPT voice search now displays a compact status panel even without confirmed stationary GPS; shows listening, searching and ready-to-confirm states, with voice confirmation and automatic close on destination selection. Parked interactive dialog retained. AR direction arrow is a smaller beveled 3D mesh with yaw rotation and no circular backdrop. Device verification required."
+    "versionCode":  123,
+    "versionName":  "1.0.0-alpha11",
+    "file":  "DroidDashboard-v1.0.0-alpha11.apk",
+    "sha256":  "4c8cd8d01c2e2be7c398e9c5e440ca9928f77bcc3a832d81131698d320f10d84",
+    "changes":  "Alpha 10 hotfix: requests native Google navigation speedometer and speed-limit icons in free-drive map mode and follows vehicle location without a destination. The SDK may restrict speed display to active guidance; on-device verification required. Includes all Alpha 10 changes."
 }
