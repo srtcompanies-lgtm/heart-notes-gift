@@ -1,7 +1,7 @@
 {
-    "versionCode":  120,
-    "versionName":  "1.0.0-alpha08",
-    "file":  "DroidDashboard-v1.0.0-alpha08.apk",
-    "sha256":  "a50e0a37e01b1453a339abf4da6374dbd309cc12848a86693a2e2d9563a9813a",
-    "changes":  "Prototype DROID media source: embedded YouTube WebView in Media and Home, fullscreen video surface when supported, persistent local browser data, basic domain blocker with toggle and blocked-request count. Requires stationary GPS and parked confirmation; stops playback when eligibility is lost. Google sign-in, Brave engine integration, full YouTube ad blocking and audio-only driving are not supported in this prototype. Existing external sources remain available."
+    "versionCode":  121,
+    "versionName":  "1.0.0-alpha09",
+    "file":  "DroidDashboard-v1.0.0-alpha09.apk",
+    "sha256":  "2238a2376cacd505fbaf52a08bd67522d33cc732fb10065c46789ee7b468a406",
+    "changes":  "AR route overlay replaced with a smoothly rotating relative-direction arrow, with map fallback when heading or route is unreliable. Hybrid uses measured side-by-side map and camera panes and recenters on size changes. Home shares Map/Hybrid/AR selection and drops custom speedometer. Permanent navigation search controls removed; ChatGPT opens voice-first search while parked, supports voice-only interaction while moving and closes after destination selection. Device verification required."
 }
