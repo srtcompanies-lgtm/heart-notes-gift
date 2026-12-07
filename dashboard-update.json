@@ -1,7 +1,7 @@
 {
-    "versionCode":  125,
-    "versionName":  "1.0.0-alpha13",
-    "file":  "DroidDashboard-v1.0.0-alpha13.apk",
-    "sha256":  "058ad8607297f910dd12eccbdefff2d17c0a450cccfe20d8999c614e6a91264a",
-    "changes":  "AR layout fix: camera fills the navigation pane even without an active route or reliable heading. Missing tracking hides the direction arrow rather than shrinking the camera. GPS speed stays visible, Hybrid remains split, and unavailable camera falls back to map. Phone testing required."
+    "versionCode":  126,
+    "versionName":  "1.0.0-alpha14",
+    "file":  "DroidDashboard-v1.0.0-alpha14.apk",
+    "sha256":  "8d81427b8570b0e66d55c39c096b812c8aca69690ac557675728ce16595c4199",
+    "changes":  "Replaces default compass perspective switch with a 2D/3D toggle. Both overhead and tilted map modes follow vehicle heading. Selected perspective persists between navigation panes and sessions. Phone testing required."
 }
