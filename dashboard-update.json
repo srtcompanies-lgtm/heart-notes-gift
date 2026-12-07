@@ -1,7 +1,7 @@
 {
-    "versionCode":  128,
-    "versionName":  "1.0.0-alpha16",
-    "file":  "DroidDashboard-v1.0.0-alpha16.apk",
-    "sha256":  "4a04c51f13a936f36b7d9c13e1b9c4ed64ae52b6832eb296f4656d6bc0890ce3",
-    "changes":  "Restores native Google map perspective control and follow behavior: north-up overhead and travel-following tilted view. Adds bottom-right zoom controls using SDK-supported navigation camera zoom; ordinary map mode uses native zoom buttons. Stop navigation remains available. Compass fusion retained only for AR arrows; GPS speed overlay and other updates retained. Phone testing required."
+    "versionCode":  129,
+    "versionName":  "1.0.0-alpha17",
+    "file":  "DroidDashboard-v1.0.0-alpha17.apk",
+    "sha256":  "31bb0886931a4136cfc7f537897b204803519d0727b4765050658217a04ed190",
+    "changes":  "Moves the Map/Hybrid/AR selector to the upper left to uncover the native Google compass/perspective button. During active map guidance and hybrid mode a dedicated selector strip avoids overlap with native map controls and turn instructions. Zoom controls unchanged. Phone testing required."
 }
