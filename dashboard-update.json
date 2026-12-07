@@ -1,7 +1,7 @@
 {
-    "versionCode":  124,
-    "versionName":  "1.0.0-alpha12",
-    "file":  "DroidDashboard-v1.0.0-alpha12.apk",
-    "sha256":  "13160c6c7bb3e38b28000d3ff155175f13dccbc1e234d6f8e73394f3c648bd6f",
-    "changes":  "Compact GPS speed-only overlay at lower left of Home and Maps when guidance is inactive, and in full AR when native map is hidden. Native Google speed UI takes over during active map guidance. Uses configured mph/km/h and shows dashes for stale or unavailable GPS speed. No extra API calls or speed-limit lookups. Phone testing required."
+    "versionCode":  125,
+    "versionName":  "1.0.0-alpha13",
+    "file":  "DroidDashboard-v1.0.0-alpha13.apk",
+    "sha256":  "058ad8607297f910dd12eccbdefff2d17c0a450cccfe20d8999c614e6a91264a",
+    "changes":  "AR layout fix: camera fills the navigation pane even without an active route or reliable heading. Missing tracking hides the direction arrow rather than shrinking the camera. GPS speed stays visible, Hybrid remains split, and unavailable camera falls back to map. Phone testing required."
 }
