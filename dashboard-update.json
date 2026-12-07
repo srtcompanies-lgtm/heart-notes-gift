@@ -1,7 +1,7 @@
 {
-    "versionCode":  123,
-    "versionName":  "1.0.0-alpha11",
-    "file":  "DroidDashboard-v1.0.0-alpha11.apk",
-    "sha256":  "4c8cd8d01c2e2be7c398e9c5e440ca9928f77bcc3a832d81131698d320f10d84",
-    "changes":  "Alpha 10 hotfix: requests native Google navigation speedometer and speed-limit icons in free-drive map mode and follows vehicle location without a destination. The SDK may restrict speed display to active guidance; on-device verification required. Includes all Alpha 10 changes."
+    "versionCode":  124,
+    "versionName":  "1.0.0-alpha12",
+    "file":  "DroidDashboard-v1.0.0-alpha12.apk",
+    "sha256":  "13160c6c7bb3e38b28000d3ff155175f13dccbc1e234d6f8e73394f3c648bd6f",
+    "changes":  "Compact GPS speed-only overlay at lower left of Home and Maps when guidance is inactive, and in full AR when native map is hidden. Native Google speed UI takes over during active map guidance. Uses configured mph/km/h and shows dashes for stale or unavailable GPS speed. No extra API calls or speed-limit lookups. Phone testing required."
 }
