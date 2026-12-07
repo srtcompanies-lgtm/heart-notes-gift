@@ -1,7 +1,7 @@
 {
-    "versionCode":  127,
-    "versionName":  "1.0.0-alpha15",
-    "file":  "DroidDashboard-v1.0.0-alpha15.apk",
-    "sha256":  "e3a038f21198aaeef896845a909058edd480c4997da1e953d296256f9fda4091",
-    "changes":  "Shared phone compass and GPS heading with circular smoothing and true-north correction when location is available. Explicit bearing control in 2D/3D free-drive maps and stationary guidance, native follow during reliable moving guidance, and shared AR arrow heading. Compass-only map rotation works without a fresh GPS fix. Native guidance speed icons may be hidden temporarily while stationary custom camera is active. Phone testing required."
+    "versionCode":  128,
+    "versionName":  "1.0.0-alpha16",
+    "file":  "DroidDashboard-v1.0.0-alpha16.apk",
+    "sha256":  "4a04c51f13a936f36b7d9c13e1b9c4ed64ae52b6832eb296f4656d6bc0890ce3",
+    "changes":  "Restores native Google map perspective control and follow behavior: north-up overhead and travel-following tilted view. Adds bottom-right zoom controls using SDK-supported navigation camera zoom; ordinary map mode uses native zoom buttons. Stop navigation remains available. Compass fusion retained only for AR arrows; GPS speed overlay and other updates retained. Phone testing required."
 }
