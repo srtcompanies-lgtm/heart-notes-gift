@@ -1,6 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Droid Dash Launcher</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Droid iDash Launcher</title><style>
 *{box-sizing:border-box}body{margin:0;background:#0e151f;color:#f0f4f8;font:16px/1.6 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:24px}nav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px}nav a{padding:8px 14px;border-radius:20px;background:#223448;color:#fff;text-decoration:none}nav a[aria-current]{background:#435d7a}.hero,section{padding:24px;background:#192636;border:1px solid #304259;border-radius:18px;margin:0 0 18px}h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:12px 0}h2{font-size:21px}p{color:#c6d4e4}.download{display:inline-block;background:#a9d9f8;color:#101b29;font-weight:700;padding:14px 20px;border-radius:12px;text-decoration:none}small{color:#aabed1}code{overflow-wrap:anywhere}
-</style></head><body><main><nav aria-label="App downloads"><a href="index.html">Heart Notes</a><a href="budget.html">Budget Notes</a><a href="dashboard.html">Droid Dashboard</a><a href="launcher.html" aria-current="page">Droid Dash Launcher</a><a href="damage/">Damage</a></nav>
-<div class="hero"><small>EXISTING ANDROID LAUNCHER UPDATE</small><h1>Droid Dash</h1><p>Alpha 1.15 &middot; ChatGPT Assistant</p><a class="download" href="DroidDash-Alpha-1.15-AI.apk" download>Download APK</a><p>Android 8.0+ &middot; 62.95 MB &middot; Signed debug APK</p><p>Same package and signing certificate as the preceding Alpha 1.13 experimental launcher. Install as an update; do not uninstall the existing app.</p></div>
-<section><h2>What's new</h2><p>Direct ChatGPT account sign-in, replacement of the existing Dashboard voice button, voice and text input, Google Maps navigation and confirmation-based native phone actions. Existing launcher layout and settings retained.</p><p><strong>Preview limitation:</strong> Choose Continue with ChatGPT and authorize your eligible plan in the browser, then return to the launcher. No private gateway is required. Sign-in and inference on the S22+ still require device testing. Live voice and arbitrary screen control are not included.</p></section><section><h2>APK verification</h2><small>SHA-256<br><code>081008195a1ec11554ceed1992435692945ebcb1ad6f926f2eaa8777880f82c2</code></small></section></main></body></html>
+</style></head><body><main><nav aria-label="App downloads"><a href="index.html">Heart Notes</a><a href="budget.html">Budget Notes</a><a href="dashboard.html">Droid Dashboard</a><a href="launcher.html" aria-current="page">Droid iDash Launcher</a><a href="damage/">Damage</a></nav>
+<div class="hero"><small>EXISTING ANDROID LAUNCHER UPDATE</small><h1>Droid iDash</h1><p>Alpha 0.7 &middot; ChatGPT</p><button class="download" id="download" style="border:0;cursor:pointer">Download APK</button><p id="progress" role="status">Android 8.0+ &middot; 148.39 MB &middot; Signed APK</p><p>Package: com.droiddash.idash. Install over Alpha 0.6; do not uninstall your existing launcher.</p></div>
+<section><h2>What's new</h2><p>The existing search bar and assistant controls use ChatGPT. Tap CHATGPT, then ChatGPT account and continue with your account. The existing launcher layout, widgets and edge gestures are unchanged. Phone actions require confirmation; advanced screen control, SMS sending and smart-device actions are not enabled through ChatGPT.</p><p>Account authorization and inference in this package still need testing. This is the iDash launcher, not the standalone Droid Dashboard.</p></section>
+<section><h2>APK verification</h2><small>SHA-256<br><code>1e24af41f5b2db4491274b163d2785f0fd265757547a0cab3e25c178d2464dce</code></small><p>The button combines two download parts locally and verifies the signed APK before saving it.</p></section>
+<script>
+const btn=document.getElementById('download'), status=document.getElementById('progress');
+btn.addEventListener('click',async()=>{
+btn.disabled=true;
+try{
+const base='https://raw.githubusercontent.com/srtcompanies-lgtm/heart-notes-gift/gh-pages/DroidIDash-Alpha-0.7-ChatGPT.apk.part';
+const bytes=new Uint8Array(148385064);
+let offset=0;
+for(let i=1;i<=2;i++){
+status.textContent='Downloading part '+i+' of 2...';
+const response=await fetch(base+i);
+if(!response.ok)throw new Error('Part '+i+' is unavailable ('+response.status+')');
+const reader=response.body.getReader();
+while(true){const {done,value}=await reader.read();if(done)break;bytes.set(value,offset);offset+=value.length;status.textContent='Downloading '+Math.floor(offset/bytes.length*100)+'%';}
+}
+if(offset!==bytes.length)throw new Error('Incorrect download size');
+status.textContent='Verifying APK...';
+const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(b=>b.toString(16).padStart(2,'0')).join('');
+if(digest!=='1e24af41f5b2db4491274b163d2785f0fd265757547a0cab3e25c178d2464dce')throw new Error('File verification failed');
+const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+const a=document.createElement('a');a.href=url;a.download='DroidIDash-Alpha-0.7-ChatGPT.apk';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+status.textContent='Verified APK downloaded.';
+}catch(e){status.textContent='Download failed: '+e.message;}finally{btn.disabled=false;}
+});
+</script></main></body></html>
